@@ -61,3 +61,18 @@ input, textarea, select, button { font: inherit; padding: .4rem; max-width: 100%
     .testata { flex-direction: row; justify-content: space-between; align-items: center; }
     .mappa { height: 30rem; }
 }
+
+/* Persone (persona A) */
+.ricerca { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: 1rem; }
+.lettera { margin: 1.2rem 0 .3rem; border-bottom: 1px solid #ccc; }
+.elenco-persone { list-style: none; padding: 0; margin: 0; }
+.elenco-persone li { padding: .2rem 0; }
+.nota { color: #666; font-size: .9rem; }
+.scheda dt { font-weight: bold; }
+.scheda dd { margin: 0 0 .5rem; }
+.errori { color: #a00; background: #fbeaea; border: 1px solid #e3b3b3; padding: .5rem 1.5rem; }
+.modulo { display: flex; flex-direction: column; gap: .6rem; max-width: 32rem; }
+.modulo label { display: flex; flex-direction: column; }
+.modulo button { align-self: flex-start; }
+.azioni { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.azioni form { margin: 0; }
