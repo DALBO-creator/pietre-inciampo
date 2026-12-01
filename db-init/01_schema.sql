@@ -12,4 +12,23 @@ CREATE TABLE IF NOT EXISTS utenti
 ) CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS persone
+(
+    id               INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    cognome          VARCHAR(80)  NOT NULL,
+    nome             VARCHAR(80)  NOT NULL,
+    sesso            CHAR(1)      NULL,
+    luogo_nascita    VARCHAR(100) NULL,
+    data_nascita     DATE         NULL,
+    luogo_morte      VARCHAR(100) NULL,
+    data_morte       DATE         NULL,
+    biografia        TEXT         NULL,
+    indirizzo_pietra VARCHAR(150) NULL,
+    comune           VARCHAR(80)  NULL,
+    lat              DECIMAL(9,6) NULL,
+    lng              DECIMAL(9,6) NULL,
+    url_fonte        VARCHAR(255) NULL
+) CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
 -- Aggiungi qui le altre tabelle del progetto...
