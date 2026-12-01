@@ -2,10 +2,10 @@
 Branch: `feature/admin-glossario` · [Progetto comune](00_progetto.md)
 
 ## Attività
-- [ ] Login, logout, protezione di `/admin` e token CSRF (3)
-- [ ] Pannello admin (1)
-- [ ] Pagina `/glossario`, tabella e termini (1)
-- [ ] Admin glossario: elenco, nuovo, modifica, elimina (3)
+- [x] Login, logout, protezione di `/admin` e token CSRF (3)
+- [x] Pannello admin (1)
+- [x] Pagina `/glossario`, tabella e termini (1)
+- [x] Admin glossario: elenco, nuovo, modifica, elimina (3)
 
 ## File
 `Util/Auth.php`, `Util/Csrf.php`, `Model/Utente.php`, `Model/Glossario.php`,
@@ -16,6 +16,11 @@ Branch: `feature/admin-glossario` · [Progetto comune](00_progetto.md)
 ## Termini iniziali
 Pietra d'inciampo, deportato, lager, IMI, ANED, triangoli colorati
 (https://www.deportatibrescia.it/fonti-di-ricerca/glossario/)
+
+## Uso di `Auth` e `Csrf` (per A)
+- Route riservate: `->add(\Util\Auth::middleware())` sulla route o sul gruppo
+- Nei form POST: `<?= \Util\Csrf::campo() ?>`
+- Nel controller, prima di modificare i dati: se `!Csrf::valido()` rispondere con errore 400
 
 ## Dipendenze
 - Da B: base e layout

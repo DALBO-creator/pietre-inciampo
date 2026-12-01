@@ -42,6 +42,14 @@ th, td { padding: .4rem; border-bottom: 1px solid #ddd; text-align: left; }
 
 input, textarea, select, button { font: inherit; padding: .4rem; max-width: 100%; }
 
+.modulo { display: flex; flex-direction: column; gap: .4rem; max-width: 30rem; }
+.modulo button { align-self: flex-start; }
+.errore { color: #a00; font-weight: bold; }
+.glossario dt { font-weight: bold; margin-top: 1rem; }
+.glossario dd { margin: 0; }
+.azioni { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem; }
+.azioni form { margin: 0; }
+
 .piede {
     padding: 1rem;
     text-align: center;

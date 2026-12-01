@@ -31,4 +31,12 @@ CREATE TABLE IF NOT EXISTS persone
 ) CHARACTER SET utf8mb4
   COLLATE utf8mb4_unicode_ci;
 
+CREATE TABLE IF NOT EXISTS glossario
+(
+    id          INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    termine     VARCHAR(100) NOT NULL UNIQUE,
+    definizione TEXT         NOT NULL
+) CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
 -- Aggiungi qui le altre tabelle del progetto...
