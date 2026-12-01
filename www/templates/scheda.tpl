@@ -1,12 +1,13 @@
 <?php
 $this->layout('layout', ['titolo' => $titolo, 'senzaTitolo' => true]);
 
-$data = fn(?string $d) => $d ? date('d/m/Y', strtotime($d)) : null;
+// Di alcune date si conosce solo l'anno
+$data = fn(?string $d) => $d && strlen($d) === 10 ? date('d/m/Y', strtotime($d)) : $d;
 $unisci = fn(?string ...$parti) => implode(', ', array_filter($parti));
 $donna = $persona['sesso'] === 'F';
 
 $eta = null;
-if ($persona['data_nascita'] && $persona['data_morte']) {
+if (strlen((string) $persona['data_nascita']) === 10 && strlen((string) $persona['data_morte']) === 10) {
     $eta = (new DateTime($persona['data_nascita']))->diff(new DateTime($persona['data_morte']))->y . ' anni';
 }
 $tappe = $persona['percorso'];
@@ -18,7 +19,7 @@ $sezioni = [
         'Paternità e maternità' => $persona['paternita'],
         'Professione' => $persona['professione'],
         'Residenza' => $persona['residenza'],
-        ($donna ? 'Morta' : 'Morto') => $unisci($persona['luogo_morte'], $data($persona['data_morte'])),
+        ($persona['assassinato'] ? ($donna ? 'Assassinata' : 'Assassinato') : ($donna ? 'Morta' : 'Morto')) => $unisci($persona['luogo_morte'], $data($persona['data_morte'])),
         'Età alla morte' => $eta,
     ]),
     'Arresto e deportazione' => array_filter([
@@ -37,10 +38,12 @@ $vociPietra = array_filter([
 
 <div class="scheda-pagina">
     <aside>
-        <div class="selciato selciato-scheda">
+        <div class="pietra-scheda">
             <?= $this->insert('pietra', ['p' => $persona]) ?>
         </div>
-        <p class="nota">Disegno ricavato dai dati della scheda: la pietra vera può avere un testo diverso.</p>
+        <?php if (!$persona['foto_pietra']): ?>
+            <p class="nota">Disegno ricavato dai dati della scheda: la pietra vera può avere un testo diverso.</p>
+        <?php endif ?>
     </aside>
 
     <article>
@@ -88,9 +91,10 @@ $vociPietra = array_filter([
                     <?php endforeach ?>
                 </dl>
             <?php endif ?>
-            <?php if ($persona['foto_pietra']): ?>
-                <?= $this->insert('galleria', ['immagini' => $persona['foto_pietra'], 'alt' => 'Pietra di ' . $titolo]) ?>
-            <?php else: ?>
+            <?php // La prima foto è già in cima alla pagina ?>
+            <?php if (count($persona['foto_pietra']) > 1): ?>
+                <?= $this->insert('galleria', ['immagini' => array_slice($persona['foto_pietra'], 1), 'alt' => 'Pietra di ' . $titolo]) ?>
+            <?php elseif (!$persona['foto_pietra']): ?>
                 <p class="vuoto">Non ci sono ancora foto della pietra.</p>
             <?php endif ?>
             <?php if ($punti): ?>

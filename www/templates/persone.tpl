@@ -11,14 +11,24 @@
 <?php if (!$persone): ?>
     <p>Nessuna persona trovata. Prova con una parte del nome o del cognome.</p>
 <?php else: ?>
-    <ul class="selciato">
+    <ul class="elenco">
         <?php foreach ($persone as $id => $p): ?>
+            <?php
+            $anni = implode(' – ', array_filter([substr((string) $p['data_nascita'], 0, 4), substr((string) $p['data_morte'], 0, 4)]));
+            $luogo = implode(', ', array_filter([$p['indirizzo_pietra'], $p['comune']]));
+            ?>
             <li>
                 <a href="scheda.php?id=<?= (int) $id ?>">
                     <?= $this->insert('pietra', ['p' => $p]) ?>
-                    <?php if ($p['comune']): ?>
-                        <span class="luogo"><?= $this->e($p['comune']) ?></span>
-                    <?php endif ?>
+                    <span class="didascalia">
+                        <strong><?= $this->e($p['nome'] . ' ' . $p['cognome']) ?></strong>
+                        <?php if ($anni): ?>
+                            <span><?= $this->e($anni) ?></span>
+                        <?php endif ?>
+                        <?php if ($luogo): ?>
+                            <span class="luogo"><?= $this->e($luogo) ?></span>
+                        <?php endif ?>
+                    </span>
                 </a>
             </li>
         <?php endforeach ?>

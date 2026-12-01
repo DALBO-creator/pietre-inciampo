@@ -49,8 +49,8 @@ Per ora il sito **non usa il database**: i dati sono array in `www/src/Model/`.
 **Foto:** copia il file in `www/public/img/` e indicalo nella persona:
 
 ```php
-'foto_pietra' => [['file' => 'pietra-cazzago.jpg', 'didascalia' => 'La pietra']],
-'foto' => [['file' => 'cazzago.jpg', 'didascalia' => 'Ritratto']],
+'foto_pietra' => [['file' => 'trebeschi-andrea-pietra.jpg', 'didascalia' => 'La pietra']],
+'foto' => [['file' => 'trebeschi-andrea-facciata.jpg', 'didascalia' => 'La facciata della casa']],
 ```
 
 ## Struttura
@@ -61,9 +61,6 @@ progetto/
 ├── docker-compose.override.yml # Servizi aggiuntivi per lo sviluppo (Adminer)
 ├── .env.example                # Template variabili d'ambiente
 ├── .env                        # Variabili locali (non committare!)
-├── db-init/                    # SQL eseguiti automaticamente al primo avvio
-│   ├── 01_schema.sql           # Struttura delle tabelle
-│   └── 02_seed.sql             # Dati iniziali
 ├── db-data/
 │   └── load.sh                 # Script per caricare dati aggiuntivi manualmente
 ├── docs/                       # Documentazione del progetto
@@ -108,11 +105,6 @@ docker compose logs -f database
 docker exec -it <PROJECT_NAME>_web bash
 ```
 
-**Generare un hash password per un utente**
-```bash
-docker exec <PROJECT_NAME>_web php -r "echo password_hash('la_password', PASSWORD_DEFAULT);"
-```
-
 **Aggiornare le dipendenze Composer**
 ```bash
 docker exec <PROJECT_NAME>_web composer update
@@ -120,8 +112,6 @@ docker exec <PROJECT_NAME>_web composer update
 
 ## Note
 
-- Il database viene inizializzato con gli script in `db-init/` **solo al primo avvio**
-  (quando il volume `db_data` è vuoto). Per reinizializzare da zero: `docker compose down -v`
 - La cartella `www/` è montata direttamente nel container: le modifiche al codice
   sono immediatamente visibili senza riavviare nulla. Apache usa `www/public/` come
   DocumentRoot, così configurazione, sorgenti, template e dipendenze restano fuori

@@ -21,3 +21,6 @@ Thumbs.db
 
 # File PDF generati dalla documentazione markdown
 docs/*.pdf
+
+# Foto originali a piena risoluzione (nel sito vanno le copie ridotte in www/public/img)
+foto-originali/

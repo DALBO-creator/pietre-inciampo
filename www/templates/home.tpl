@@ -9,15 +9,6 @@
         </p>
         <p><a class="bottone" href="persone.php">Leggi le loro storie</a></p>
     </div>
-    <?php if ($persone): ?>
-        <ul class="selciato selciato-apertura">
-            <?php foreach (array_slice($persone, 0, 4, true) as $id => $p): ?>
-                <li>
-                    <a href="scheda.php?id=<?= (int) $id ?>"><?= $this->insert('pietra', ['p' => $p]) ?></a>
-                </li>
-            <?php endforeach ?>
-        </ul>
-    <?php endif ?>
 </section>
 
 <h2>Dove sono le pietre</h2>

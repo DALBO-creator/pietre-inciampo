@@ -1,5 +1,10 @@
 <?php
-// Riceve $p (una persona); disegna la sua pietra d'inciampo
+// Riceve $p (una persona); mostra la foto della sua pietra, oppure la disegna
+if ($p['foto_pietra']): ?>
+<img class="pietra-foto" src="img/<?= rawurlencode($p['foto_pietra'][0]['file']) ?>"
+     alt="<?= $this->e("Pietra d'inciampo di {$p['nome']} {$p['cognome']}") ?>">
+<?php return; endif;
+
 $donna = $p['sesso'] === 'F';
 $fine = $donna ? 'a' : 'o';
 $anno = fn(?string $d) => $d ? substr($d, 0, 4) : null;
@@ -15,7 +20,7 @@ if ($p['data_liberazione']) {
     $righe[] = "liberat$fine " . $anno($p['data_liberazione']);
 }
 if ($p['data_morte']) {
-    $righe[] = trim("mort$fine " . $anno($p['data_morte']));
+    $righe[] = ($p['assassinato'] ? "assassinat$fine " : "mort$fine ") . $anno($p['data_morte']);
     if ($p['luogo_morte']) {
         $righe[] = $p['luogo_morte'];
     }

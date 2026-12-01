@@ -71,17 +71,28 @@ a.bottone {
 }
 a.bottone:hover { background: var(--inchiostro); color: #fff; }
 
-/* ---------- selciato e pietre ---------- */
-.selciato {
-    background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='96' height='96'><rect width='96' height='96' fill='%23241f1f'/><path fill='%234a4140' d='M3 4l26-2 3 27-27 3z M66 3l28 2-2 26-27-2z M35 35l27-1 1 27-29 1z M3 67l27-2 1 28-26 1z M66 66l27 1 1 26-29 1z'/><path fill='%23554948' d='M35 3l27 2-1 26-26-3z M3 36l27-1-2 27-24-2z M66 34l28 2-3 25-24 1z M35 66l27-1-1 29-27-2z'/></svg>");
-    border-radius: 4px;
+/* ---------- elenco persone ---------- */
+ul.elenco {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1.5rem;
+    margin: 0; padding: 0;
 }
-ul.selciato {
-    display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 2rem;
-    margin: 0; padding: 2rem;
+ul.elenco li { display: flex; list-style: none; margin: 0; }
+ul.elenco a {
+    display: flex; flex-direction: column; align-items: center; gap: 1rem;
+    width: 100%; padding: 1rem 1rem 1.25rem;
+    background: var(--carta); color: var(--inchiostro); text-align: center; text-decoration: none;
+    border: 1px solid #d3d0cb; border-radius: 6px;
+    transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease;
 }
-ul.selciato li { list-style: none; margin: 0; }
-ul.selciato a { display: flex; flex-direction: column; align-items: center; gap: .7rem; text-decoration: none; }
+ul.elenco a:hover, ul.elenco a:focus-visible {
+    color: var(--inchiostro); border-color: var(--ottone);
+    box-shadow: 0 8px 20px rgba(31, 29, 28, .14); transform: translateY(-3px);
+}
+.didascalia { display: flex; flex-direction: column; line-height: 1.4; }
+.didascalia strong { font: 700 1.35rem var(--titoli); }
+.luogo { color: var(--pico-muted-color); font-size: .95rem; }
+
+/* ---------- pietre ---------- */
 
 .pietra {
     container-type: inline-size;
@@ -92,19 +103,20 @@ ul.selciato a { display: flex; flex-direction: column; align-items: center; gap:
         linear-gradient(115deg, transparent 38%, rgba(255, 248, 214, .55) 50%, transparent 62%) 100% 0 / 280% 100%,
         linear-gradient(145deg, #e9ce86, #c29a45 48%, #a98433 75%, #c9a552);
     border: 3px solid #8a6a24;
-    box-shadow: inset 0 0 0 1px #f4e0a4, 0 3px 10px rgba(0, 0, 0, .5);
+    box-shadow: inset 0 0 0 1px #f4e0a4, 0 2px 6px rgba(0, 0, 0, .25);
     text-shadow: 0 1px 0 rgba(255, 240, 190, .7);
     transition: background-position .6s ease;
 }
 .pietra > span { font-weight: 700; font-size: clamp(.7rem, 6.2cqi, .95rem); line-height: 1.25; letter-spacing: .06em; }
 .pietra > .pietra-nome { font-weight: 800; font-size: clamp(1rem, 10.5cqi, 1.6rem); margin: .3em 0; }
 a:hover .pietra, a:focus-visible .pietra { background-position: 0 0, 0 0; }
-.luogo { color: #f1eee9; font-weight: 500; }
+.pietra-foto { width: 100%; max-width: 15rem; aspect-ratio: 1; object-fit: cover; border-radius: 4px; }
+.pietra-scheda { display: flex; justify-content: center; }
+.pietra-scheda .pietra-foto { max-width: 20rem; }
 
 /* ---------- home ---------- */
-.apertura { display: grid; gap: 2.5rem; align-items: center; margin-bottom: 3rem; }
+.apertura { margin-bottom: 3rem; }
 .apertura p { max-width: 34rem; font-size: 1.15rem; }
-ul.selciato-apertura { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; padding: 1.25rem; }
 
 /* ---------- mappa ---------- */
 .mappa { height: 28rem; margin-bottom: 1.5rem; border: 1px solid #aaa49e; border-radius: 4px; z-index: 0; }
@@ -116,11 +128,13 @@ ul.selciato-apertura { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.
 .segnaposto { box-shadow: 0 1px 5px rgba(0, 0, 0, .6); }
 
 /* ---------- ricerca ---------- */
-.ricerca { max-width: 32rem; }
+.ricerca { display: flex; gap: .5rem; max-width: 32rem; margin-bottom: 1.5rem; }
+/* il doppio selettore serve a vincere sugli stili di Pico per role=search */
+form.ricerca[role=search] > input[type=search] { flex: 1; min-width: 0; margin: 0; border-radius: 3px; }
+form.ricerca[role=search] > button { flex: 0 0 auto; width: auto; margin: 0; border-radius: 3px; }
 
 /* ---------- scheda ---------- */
 .scheda-pagina { display: grid; gap: 2.5rem; }
-.selciato-scheda { display: flex; justify-content: center; padding: 2.5rem 1.5rem; }
 .nota { margin-top: .5rem; color: var(--pico-muted-color); font-size: .85rem; line-height: 1.4; }
 article section {
     margin: 0 0 1.5rem; padding: 1.5rem; background: var(--carta);
@@ -159,18 +173,17 @@ main > dl dd { margin: .4rem 0 0; line-height: 1.7; }
 
 /* ---------- schermi larghi ---------- */
 @media (min-width: 48rem) {
-    .apertura { grid-template-columns: 1.1fr 1fr; }
     .scheda-pagina { grid-template-columns: 20rem minmax(0, 1fr); align-items: start; }
     .scheda-pagina aside { position: sticky; top: 1.5rem; }
     article dl { grid-template-columns: 13rem 1fr; }
 }
 
 @media (max-width: 30rem) {
-    ul.selciato { padding: 1rem; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr)); }
-    ul.selciato-apertura { padding: .75rem; gap: .75rem; }
+    ul.elenco { gap: 1rem; grid-template-columns: 1fr; }
     .pietra { padding: .3rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .pietra { transition: none; }
+    .pietra, ul.elenco a { transition: none; }
+    ul.elenco a:hover, ul.elenco a:focus-visible { transform: none; }
 }
