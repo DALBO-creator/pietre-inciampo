@@ -16,6 +16,3 @@ define('DB_NAME', $_ENV['MYSQL_DATABASE'] ?? '');
 define('DB_USER', $_ENV['MYSQL_USER']     ?? '');
 define('DB_PASSWORD', $_ENV['MYSQL_PASSWORD'] ?? '');
 define('DB_CHAR', 'utf8mb4');
-
-// Percorso base dell'app (vuoto se è nella radice del dominio, es. '/pietre')
-define('APP_BASE_PATH', rtrim($_ENV['APP_BASE_PATH'] ?? '', '/'));

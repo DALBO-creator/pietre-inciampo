@@ -11,12 +11,13 @@
         attribution: '&copy; OpenStreetMap contributors'
     }).addTo(mappa);
 
+    var pietra = L.divIcon({ className: 'segnaposto', iconSize: [20, 20] });
     var coordinate = [];
     punti.forEach(function (p) {
         var popup = document.createElement('a');
         popup.href = p.url;
         popup.textContent = p.titolo;
-        L.marker([p.lat, p.lng]).addTo(mappa).bindPopup(popup);
+        L.marker([p.lat, p.lng], { icon: pietra, alt: p.titolo }).addTo(mappa).bindPopup(popup);
         coordinate.push([p.lat, p.lng]);
     });
 

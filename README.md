@@ -39,6 +39,20 @@ Sostituisci `<PROJECT_NAME>` con il valore impostato nel `.env`.
 
 Le porte sono quelle impostate nel `.env`.
 
+## Dati del sito
+
+Per ora il sito **non usa il database**: i dati sono array in `www/src/Model/`.
+
+- `PersonaRepository.php`: le persone, con tutti i dettagli.
+- `GlossarioRepository.php`: i termini del glossario.
+
+**Foto:** copia il file in `www/public/img/` e indicalo nella persona:
+
+```php
+'foto_pietra' => [['file' => 'pietra-cazzago.jpg', 'didascalia' => 'La pietra']],
+'foto' => [['file' => 'cazzago.jpg', 'didascalia' => 'Ritratto']],
+```
+
 ## Struttura
 
 ```
@@ -60,14 +74,12 @@ progetto/
     │   ├── css/
     │   ├── img/
     │   ├── js/
-    │   ├── .htaccess            # Riscrittura URL per Slim
-    │   └── index.php            # Front-controller dell'applicazione
+    │   ├── *.php               # Ogni file è una pagina (persone.php, scheda.php, ...)
+    │   └── index.php            # Home
     ├── src/
-    │   ├── Controller/
-    │   ├── Model/
-    │   └── Util/
+    │   └── Model/               # Dati del sito (array)
     ├── storage/                # File caricati dagli utenti (non committare)
-    ├── templates/              # Template HTML (Plates)
+    ├── templates/              # Template Plates (.tpl)
     ├── vendor/                 # Dipendenze Composer (non committare)
     ├── composer.json
     └── ...                     # Sorgenti non direttamente esposti dal web server
